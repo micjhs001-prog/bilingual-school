@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMPS KATOLIK MATER INVIOLATA - BILINGUAL SCHOOL – EVERYDAY ENGLISH TRAINING</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-nav { background-color: #1d4ed8; color: #ffffff; }
+        .card-hover { transition: all 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.12); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes pulse-ring { 0% { transform: scale(0.95); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+        .recording-pulse { animation: pulse-ring 1.2s infinite ease-out; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- Toast Notification Container -->
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 transition-all">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg" class="text-sm font-medium"></span>
+</div>
+
+<!-- Main Wrapper -->
+<div class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar Navigation (Desktop) -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-blue-900 text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl">
+        <div class="p-5 border-b border-blue-800 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="https://drive.google.com/thumbnail?id=11RscCM66Q-VZecuvSiqpTPBbNmY9c7Xh&sz=w800"
+                     alt="Logo SMPS Katolik Mater Inviolata"
+                     class="w-12 h-12 object-contain shrink-0 rounded-lg"
+                     style="image-rendering: -webkit-optimize-contrast;"
+                     onerror="this.onerror=null; this.src='https://placehold.co/48x48/1e3a8a/fde047?text=MI';" />
+                <div>
+                    <h1 class="font-bold text-[11px] tracking-wide leading-tight">SMPS KATOLIK MATER INVIOLATA</h1>
+                    <p class="text-[10px] text-blue-200 leading-tight mt-0.5">Bilingual School – Everyday English</p>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="lg:hidden text-blue-200 hover:text-white p-1">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Menu Items -->
+        <nav class="flex-1 overflow-y-auto p-3 space-y-1 no-scrollbar text-sm">
+            <button onclick="navigate('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-house w-5 text-center"></i> 1. Home
+            </button>
+            <button onclick="navigate('general')" data-nav="general" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-chalkboard-user w-5 text-center"></i> 2. General Classroom English
+            </button>
+            <button onclick="navigate('subjects')" data-nav="subjects" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-book-open w-5 text-center"></i> 3. Subject-Based English
+            </button>
+            <button onclick="navigate('staff')" data-nav="staff" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-users-gear w-5 text-center"></i> 4. School Staff English
+            </button>
+            <button onclick="navigate('daily')" data-nav="daily" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-bell w-5 text-center"></i> 5. Daily School Expressions
+            </button>
+            <button onclick="navigate('motivation')" data-nav="motivation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-star w-5 text-center"></i> 6. Motivation Corner
+            </button>
+            <button onclick="navigate('listen')" data-nav="listen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-microphone-lines w-5 text-center"></i> 7. Listen and Repeat
+            </button>
+            <button onclick="navigate('practice')" data-nav="practice" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-puzzle-piece w-5 text-center"></i> 8. Practice and Quiz
+            </button>
+            <button onclick="navigate('classroom-sim')" data-nav="classroom-sim" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-comments w-5 text-center"></i> 9. Classroom Simulation
+            </button>
+            <button onclick="navigate('teaching-sim')" data-nav="teaching-sim" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-person-chalkboard w-5 text-center"></i> 10. Teaching Simulation
+            </button>
+            <button onclick="navigate('progress')" data-nav="progress" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-blue-100 hover:bg-blue-800 transition text-left">
+                <i class="fa-solid fa-chart-line w-5 text-center"></i> 11. My Learning Progress
+            </button>
+        </nav>
+
+        <div class="p-3 border-t border-blue-800 space-y-2.5">
+            <button onclick="openResetModal()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-red-500/20 hover:bg-red-600 text-red-100 hover:text-white border border-red-400/30 text-xs font-semibold transition">
+                <i class="fa-solid fa-rotate-left"></i> Reset Site
+            </button>
+            <div class="text-[11px] text-blue-300 text-center">
+                <em>Speak English, Build Confidence,<br>Create a Bilingual School.</em>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col lg:pl-72 overflow-hidden">
+        <!-- Top Header -->
+        <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm z-30">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <div>
+                    <h2 id="page-title" class="font-bold text-slate-800 text-base sm:text-lg leading-tight">Home Dashboard</h2>
+                    <p id="page-subtitle" class="text-xs text-slate-500 hidden sm:block">Speak English, Build Confidence, Create a Bilingual School.</p>
+                </div>
+            </div>
+
+            <!-- Global Audio Controls (Moved to Top) -->
+            <div class="flex flex-wrap items-center gap-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-2xl text-xs">
+                <span class="font-bold text-blue-900 hidden md:inline flex items-center gap-1">
+                    <i class="fa-solid fa-volume-high text-blue-600"></i> Audio:
+                </span>
+                <div class="flex gap-1">
+                    <button onclick="setVoiceGender('female')" id="btn-female" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold border border-blue-500 flex items-center gap-1 transition">
+                        <i class="fa-solid fa-venus"></i> Female
+                    </button>
+                    <button onclick="setVoiceGender('male')" id="btn-male" class="px-2.5 py-1 rounded-lg bg-white text-blue-800 font-semibold border border-blue-200 hover:bg-blue-100 flex items-center gap-1 transition">
+                        <i class="fa-solid fa-mars"></i> Male
+                    </button>
+                </div>
+                <div class="flex items-center gap-1.5 pl-1 border-l border-blue-200">
+                    <span class="text-blue-800 font-medium">Speed: <strong id="speed-label">1.00x</strong></span>
+                    <input type="range" id="speed-slider" min="0.60" max="1.15" step="0.05" value="1.00" oninput="setSpeechRate(this.value)" class="w-20 sm:w-24 accent-blue-700 cursor-pointer">
+                </div>
+                <span id="active-voice-info" class="hidden xl:inline text-[10px] text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200 max-w-[140px] truncate" title="Suara aktif">
+                    <i class="fa-solid fa-wave-square mr-1"></i> Auto Firm US
+                </span>
+                <button onclick="stopAudio()" title="Hentikan Audio" class="p-1.5 px-2.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 transition text-xs font-semibold flex items-center gap-1">
+                    <i class="fa-solid fa-stop"></i> <span class="hidden sm:inline">Stop</span>
+                </button>
+            </div>
+
+            <div class="hidden xl:flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full text-xs font-semibold">
+                <i class="fa-solid fa-check-double text-emerald-600"></i>
+                <span id="header-learned-count">0</span> / 475
+            </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <main id="main-content" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+            <!-- Dynamic Content Injected Here -->
+        </main>
+    </div>
+</div>
+
+<!-- Overlay for mobile sidebar -->
+<div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+<!-- Reset Confirmation Modal (No browser confirm()) -->
+<div id="reset-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl mx-auto">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+            <h3 class="font-bold text-slate-900 text-lg">Reset Site?</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Semua progres belajar, skor kuis, dan riwayat aktivitas di perangkat ini akan dihapus dan dikembalikan ke awal.</p>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+            <button onclick="closeResetModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                Batal
+            </button>
+            <button onclick="confirmResetSite()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition">
+                Ya, Reset
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. DATABASE UNGKAPAN LENGKAP (25 Umum + 330 Mapel + 120 Staf = 475)
+// =========================================================================
+
+const generalExpressions = [
+    { en: "Good morning, everyone. How are you today?", id: "Selamat pagi semuanya. Apa kabar hari ini?", pr: "gud mor-ning ev-ri-wan. haw ar yu tu-dey?", ctx: "Opening the lesson" },
+    { en: "Let us begin our lesson with a prayer.", id: "Mari kita mulai pelajaran kita dengan doa.", pr: "let as bi-gin aw-er le-sen with a pre-er.", ctx: "Prayer time / Opening" },
+    { en: "Please check your attendance now.", id: "Silakan periksa kehadiran kalian sekarang.", pr: "pliz chek yor a-ten-dens naw.", ctx: "Opening the lesson" },
+    { en: "Open your books to page ten.", id: "Buka buku kalian halaman sepuluh.", pr: "o-pen yor buks tu peyj ten.", ctx: "Giving instructions" },
+    { en: "Please listen carefully to my explanation.", id: "Silakan dengarkan penjelasan saya dengan saksama.", pr: "pliz li-sen ker-fu-li tu may eks-pla-ney-shen.", ctx: "Giving explanations" },
+    { en: "Do you have any questions so far?", id: "Apakah kalian ada pertanyaan sejauh ini?", pr: "du yu hev e-ni kwes-chens so far?", ctx: "Asking questions" },
+    { en: "Raise your hand before you speak.", id: "Angkat tangan kalian sebelum berbicara.", pr: "reyz yor hend bi-for yu spik.", ctx: "Classroom management" },
+    { en: "Please work quietly in your groups.", id: "Silakan bekerja dengan tenang dalam kelompok kalian.", pr: "pliz werk kway-et-li in yor grups.", ctx: "Classroom management" },
+    { en: "Can you explain this in English?", id: "Bisakah kamu menjelaskan ini dalam Bahasa Inggris?", pr: "ken yu eks-pleyn dis in ing-glish?", ctx: "Bilingual interaction" },
+    { en: "You can say it in Indonesian first.", id: "Kamu boleh mengatakannya dalam Bahasa Indonesia dulu.", pr: "yu ken sey it in in-do-ni-shen ferst.", ctx: "Bilingual interaction" },
+    { en: "That is a very good answer.", id: "Itu adalah jawaban yang sangat bagus.", pr: "det iz a ve-ri gud en-ser.", ctx: "Responding to students" },
+    { en: "Try again, you are almost right.", id: "Coba lagi, kamu hampir benar.", pr: "tray a-gen, yu ar ol-most rayt.", ctx: "Giving motivation" },
+    { en: "Do not be afraid to make mistakes.", id: "Jangan takut membuat kesalahan.", pr: "du not bi a-freyd tu meyk mis-teyks.", ctx: "Giving motivation" },
+    { en: "Please write this note in your notebook.", id: "Silakan tulis catatan ini di buku catatan kalian.", pr: "pliz rayt dis not in yor not-buk.", ctx: "Giving instructions" },
+    { en: "Look at the whiteboard, please.", id: "Tolong lihat ke papan tulis.", pr: "luk et de wayt-bord, pliz.", ctx: "Giving instructions" },
+    { en: "It is time for our morning break.", id: "Sudah waktunya untuk istirahat pagi kita.", pr: "it iz taym for aw-er mor-ning breyk.", ctx: "Break time" },
+    { en: "Please line up neatly for lunch.", id: "Silakan berbaris dengan rapi untuk makan siang.", pr: "pliz layn ap nit-li for lanch.", ctx: "Lunch time" },
+    { en: "Wash your hands before eating.", id: "Cuci tangan kalian sebelum makan.", pr: "wosh yor hends bi-for i-ting.", ctx: "Lunch time" },
+    { en: "Let us pray before we eat.", id: "Mari kita berdoa sebelum makan.", pr: "let as prey bi-for wi it.", ctx: "Prayer time" },
+    { en: "Please gather in the schoolyard now.", id: "Silakan berkumpul di halaman sekolah sekarang.", pr: "pliz ge-der in de skul-yard naw.", ctx: "Gathering in the schoolyard" },
+    { en: "Make a straight line on the field.", id: "Buat barisan yang lurus di lapangan.", pr: "meyk a streyt layn on de fild.", ctx: "Gathering in the field" },
+    { en: "Please return to your classroom immediately.", id: "Silakan segera kembali ke kelas kalian.", pr: "pliz ri-tern tu yor klas-rum i-mi-di-et-li.", ctx: "Break time / Returning" },
+    { en: "Let us review today's lesson together.", id: "Mari kita ulas pelajaran hari ini bersama-sama.", pr: "let as ri-vyu tu-deyz le-sen tu-ge-der.", ctx: "Closing the lesson" },
+    { en: "Please submit your assignment on time.", id: "Silakan kumpulkan tugas kalian tepat waktu.", pr: "pliz sab-mit yor a-sayn-ment on taym.", ctx: "Closing the lesson" },
+    { en: "See you tomorrow. Have a nice day!", id: "Sampai jumpa besok. Semoga harimu menyenangkan!", pr: "si yu tu-mo-ro. hev a nays dey!", ctx: "Closing the lesson" }
+];
+
+// Helper to expand concise subject definitions cleanly (30 distinct sentences each)
+const subjectData = [
+    {
+        id: "agama", name: "Pendidikan Agama Katolik", icon: "fa-cross", color: "bg-amber-600", light: "bg-amber-50 text-amber-700",
+        items: [
+            ["We should respect God's creation.", "Kita harus menghormati ciptaan Tuhan."],
+            ["Let us open our lesson with a prayer.", "Mari kita buka pelajaran kita dengan doa."],
+            ["God loves every person unconditionally.", "Tuhan mengasihi setiap orang tanpa syarat."],
+            ["Please read the Bible passage aloud.", "Silakan baca perikop Alkitab dengan lantang."],
+            ["We must forgive one another every day.", "Kita harus saling memaafkan setiap hari."],
+            ["Jesus teaches us to love our neighbors.", "Yesus mengajar kita untuk mengasihi sesama."],
+            ["Let us bow our heads in silence.", "Mari kita menundukkan kepala dalam keheningan."],
+            ["Please open your Gospel of Matthew.", "Silakan buka Injil Matius kalian."],
+            ["Faith guides our actions in daily life.", "Iman menuntun tindakan kita dalam hidup sehari-hari."],
+            ["We should help the poor and needy.", "Kita harus menolong orang miskin dan yang membutuhkan."],
+            ["Thank God for all His blessings.", "Bersyukurlah kepada Tuhan atas segala berkat-Nya."],
+            ["You should speak the truth always.", "Kalian harus selalu mengatakan kebenaran."],
+            ["Let us sing a hymn together.", "Mari kita menyanyikan lagu pujian bersama."],
+            ["Kindness is a reflection of God's love.", "Kebaikan adalah cerminan kasih Tuhan."],
+            ["We must obey our parents and teachers.", "Kita harus mematuhi orang tua dan guru kita."],
+            ["Please share your reflection with the class.", "Silakan bagikan refleksi kalian kepada kelas."],
+            ["Prayer brings peace to our hearts.", "Doa membawa kedamaian ke dalam hati kita."],
+            ["Let us pray for our families today.", "Mari kita berdoa untuk keluarga kita hari ini."],
+            ["We are called to be peacemakers.", "Kita dipanggil untuk menjadi pembawa damai."],
+            ["Please respect different religious beliefs.", "Tolong hormati perbedaan keyakinan agama."],
+            ["God gives us talents to serve others.", "Tuhan memberi kita talenta untuk melayani sesama."],
+            ["Let us reflect on today's Gospel reading.", "Mari kita merenungkan bacaan Injil hari ini."],
+            ["You should show compassion to your friends.", "Kalian harus menunjukkan belas kasih kepada teman."],
+            ["Hope helps us overcome difficult times.", "Harapan membantu kita melewati masa sulit."],
+            ["Let us close the class with a thanksgiving prayer.", "Mari kita tutup kelas dengan doa syukur."],
+            ["Jesus is our good shepherd and guide.", "Yesus adalah gembala dan penuntun yang baik."],
+            ["We should care for our school environment.", "Kita harus merawat lingkungan sekolah kita."],
+            ["Please write a short prayer in your book.", "Silakan tulis doa singkat di buku kalian."],
+            ["Honesty builds trust among classmates.", "Kejujuran membangun kepercayaan antar teman sekelas."],
+            ["May God bless you and your family.", "Semoga Tuhan memberkati kalian dan keluarga."]
+        ]
+    },
+    {
+        id: "pancasila", name: "Pendidikan Pancasila", icon: "fa-landmark", color: "bg-red-600", light: "bg-red-50 text-red-700",
+        items: [
+            ["Pancasila is the foundation of Indonesia.", "Pancasila adalah dasar negara Indonesia."],
+            ["We must respect human rights always.", "Kita harus selalu menghormati hak asasi manusia."],
+            ["Unity in diversity makes our nation strong.", "Bhinneka Tunggal Ika membuat bangsa kita kuat."],
+            ["Please discuss the first principle of Pancasila.", "Silakan diskusikan sila pertama Pancasila."],
+            ["Every citizen has equal rights and duties.", "Setiap warga negara memiliki hak dan kewajiban yang sama."],
+            ["We should practice democracy in the classroom.", "Kita harus mempraktikkan demokrasi di dalam kelas."],
+            ["Follow the school rules with discipline.", "Patuhi peraturan sekolah dengan disiplin."],
+            ["Let us respect the national flag.", "Mari kita hormati bendera kebangsaan."],
+            ["Cooperation solves many community problems.", "Gotong royong menyelesaikan banyak masalah masyarakat."],
+            ["You must obey the traffic laws outside.", "Kalian harus mematuhi hukum lalu lintas di luar."],
+            ["Tolerance keeps our society peaceful.", "Toleransi menjaga masyarakat kita tetap damai."],
+            ["Please mention three examples of social justice.", "Sebutkan tiga contoh keadilan sosial."],
+            ["We should protect our national heritage.", "Kita harus melindungi warisan nasional kita."],
+            ["Listening to others shows good citizenship.", "Mendengarkan orang lain menunjukkan kewarganegaraan yang baik."],
+            ["Let us reach a consensus through discussion.", "Mari kita capai mufakat melalui musyawarah."],
+            ["You must stand straight during the ceremony.", "Kalian harus berdiri tegak selama upacara."],
+            ["Honesty is essential for a great leader.", "Kejujuran sangat penting bagi pemimpin yang hebat."],
+            ["We should love our country Indonesia.", "Kita harus mencintai negara kita Indonesia."],
+            ["Please explain the meaning of Bhinneka Tunggal Ika.", "Jelaskan arti dari Bhinneka Tunggal Ika."],
+            ["Discrimination has no place in our school.", "Diskriminasi tidak punya tempat di sekolah kita."],
+            ["Every student deserves fair treatment.", "Setiap siswa berhak mendapatkan perlakuan yang adil."],
+            ["Respect the opinions of your group members.", "Hormati pendapat anggota kelompok kalian."],
+            ["We must take responsibility for our actions.", "Kita harus bertanggung jawab atas tindakan kita."],
+            ["Please read the preamble of the constitution.", "Silakan baca pembukaan UUD 1945."],
+            ["Good citizens pay their taxes honestly.", "Warga negara yang baik membayar pajak dengan jujur."],
+            ["Let us sing the national anthem proudly.", "Mari kita menyanyikan lagu kebangsaan dengan bangga."],
+            ["Solidarity helps us support one another.", "Solidaritas membantu kita saling mendukung."],
+            ["We should avoid bullying at school.", "Kita harus menghindari perundungan di sekolah."],
+            ["Law applies equally to every person.", "Hukum berlaku sama bagi setiap orang."],
+            ["Be proud of your Indonesian identity.", "Banggalah dengan identitas Indonesia kalian."]
+        ]
+    },
+    {
+        id: "bindo", name: "Bahasa Indonesia", icon: "fa-feather-pointed", color: "bg-indigo-600", light: "bg-indigo-50 text-indigo-700",
+        items: [
+            ["Please identify the main idea of this paragraph.", "Silakan temukan ide pokok dari paragraf ini."],
+            ["We will study narrative text structure today.", "Kita akan mempelajari struktur teks naratif hari ini."],
+            ["Read the short story carefully.", "Bacalah cerita pendek tersebut dengan saksama."],
+            ["You should use formal Indonesian language.", "Kalian harus menggunakan Bahasa Indonesia baku."],
+            ["Check your spelling and punctuation marks.", "Periksa ejaan dan tanda baca kalian."],
+            ["Who is the main character in the story?", "Siapa tokoh utama dalam cerita tersebut?"],
+            ["Please summarize the article in three sentences.", "Silakan rangkum artikel tersebut dalam tiga kalimat."],
+            ["We will learn how to write a formal letter.", "Kita akan belajar cara menulis surat resmi."],
+            ["Pay attention to the opening and closing.", "Perhatikan bagian pembuka dan penutup."],
+            ["This poem expresses deep emotion.", "Puisi ini mengungkapkan emosi yang mendalam."],
+            ["Find five new vocabulary words from the text.", "Temukan lima kosakata baru dari teks tersebut."],
+            ["Please present your book review in front.", "Silakan presentasikan ulasan buku kalian di depan."],
+            ["Use clear intonation when reading poetry.", "Gunakan intonasi yang jelas saat membaca puisi."],
+            ["What is the moral message of the fable?", "Apa pesan moral dari fabel tersebut?"],
+            ["You should organize your essay logically.", "Kalian harus menyusun esai secara logis."],
+            ["Identify the supporting details in this text.", "Identifikasi detail pendukung dalam teks ini."],
+            ["Please write a descriptive paragraph about school.", "Silakan tulis paragraf deskriptif tentang sekolah."],
+            ["Compare the two texts on page twenty.", "Bandingkan kedua teks di halaman dua puluh."],
+            ["Use polite words when giving your opinion.", "Gunakan kata-kata sopan saat memberi pendapat."],
+            ["Let us analyze the plot of this novel.", "Mari kita analisis alur novel ini."],
+            ["Please underline the standard Indonesian words.", "Garis bawahi kata-kata baku Bahasa Indonesia."],
+            ["We will practice public speaking today.", "Kita akan berlatih berbicara di depan umum hari ini."],
+            ["Speak loudly so everyone can hear you.", "Berbicaralah dengan lantang agar semua bisa mendengar."],
+            ["Write a conclusion for your report text.", "Tulislah kesimpulan untuk teks laporan kalian."],
+            ["Please check the dialogue punctuation.", "Silakan periksa tanda baca pada dialog."],
+            ["Explain the difference between fact and opinion.", "Jelaskan perbedaan antara fakta dan opini."],
+            ["You must cite your sources properly.", "Kalian harus mencantumkan sumber dengan benar."],
+            ["Let us read the news article together.", "Mari kita baca artikel berita bersama-sama."],
+            ["Good writing requires constant practice.", "Menulis yang baik membutuhkan latihan terus-menerus."],
+            ["Please revise your draft before submitting.", "Silakan revisi draf kalian sebelum dikumpulkan."]
+        ]
+    },
+    {
+        id: "matematika", name: "Matematika", icon: "fa-calculator", color: "bg-blue-600", light: "bg-blue-50 text-blue-700",
+        items: [
+            ["You should show your calculation.", "Kalian harus menunjukkan cara perhitungan kalian."],
+            ["Let us solve this equation together.", "Mari kita selesaikan persamaan ini bersama."],
+            ["Please draw a right triangle in your book.", "Silakan gambar segitiga siku-siku di buku kalian."],
+            ["Multiply the length by the width.", "Kalikan panjang dengan lebar."],
+            ["What is the square root of sixty-four?", "Berapa akar kuadrat dari enam puluh empat?"],
+            ["Please simplify this fraction first.", "Silakan sederhanakan pecahan ini terlebih dahulu."],
+            ["Check your answer using the formula.", "Periksa jawaban kalian menggunakan rumus."],
+            ["Add these two numbers carefully.", "Jumlahkan kedua angka ini dengan teliti."],
+            ["Subtract five from both sides of the equation.", "Kurangi lima dari kedua sisi persamaan."],
+            ["Divide the total by four.", "Bagi jumlah total tersebut dengan empat."],
+            ["We will study quadratic equations today.", "Kita akan mempelajari persamaan kuadrat hari ini."],
+            ["Please use your ruler to draw a straight line.", "Gunakan penggaris untuk menggambar garis lurus."],
+            ["Measure the angle with a protractor.", "Ukur sudut tersebut dengan busur derajat."],
+            ["Calculate the area of this circle.", "Hitunglah luas lingkaran ini."],
+            ["The sum of angles in a triangle is 180 degrees.", "Jumlah sudut dalam segitiga adalah 180 derajat."],
+            ["Please plot the points on the graph.", "Silakan tentukan titik-titik pada grafik."],
+            ["Do not forget to write the unit.", "Jangan lupa menuliskan satuannya."],
+            ["This problem has two possible solutions.", "Soal ini memiliki dua kemungkinan solusi."],
+            ["Can you explain your step-by-step method?", "Bisakah kamu menjelaskan langkah pengerjaanmu?"],
+            ["Practice ten problems for your homework.", "Kerjakan sepuluh soal untuk pekerjaan rumah."],
+            ["Compare these two decimal numbers.", "Bandingkan kedua bilangan desimal ini."],
+            ["Convert the percentage into a fraction.", "Ubah persentase tersebut menjadi pecahan."],
+            ["What is the perimeter of the rectangle?", "Berapa keliling persegi panjang tersebut?"],
+            ["Find the value of x in this equation.", "Carilah nilai x pada persamaan ini."],
+            ["Please work on the blackboard now.", "Silakan kerjakan di papan tulis sekarang."],
+            ["Double-check your negative and positive signs.", "Periksa kembali tanda negatif dan positif kalian."],
+            ["We will calculate the volume of a cylinder.", "Kita akan menghitung volume tabung."],
+            ["Read the word problem very carefully.", "Baca soal cerita tersebut dengan sangat teliti."],
+            ["Accuracy is very important in mathematics.", "Ketelitian sangat penting dalam matematika."],
+            ["Who got the correct final result?", "Siapa yang mendapatkan hasil akhir yang benar?"]
+        ]
+    },
+    {
+        id: "ipa", name: "Ilmu Pengetahuan Alam (IPA)", icon: "fa-flask", color: "bg-emerald-600", light: "bg-emerald-50 text-emerald-700",
+        items: [
+            ["You can observe this experiment.", "Kalian dapat mengamati percobaan ini."],
+            ["Please wear your safety goggles in the lab.", "Silakan pakai kacamata pelindung di laboratorium."],
+            ["Plants make food through photosynthesis.", "Tumbuhan membuat makanan melalui fotosintesis."],
+            ["Record your observation data in the table.", "Catat data pengamatan kalian di dalam tabel."],
+            ["Water boils at one hundred degrees Celsius.", "Air mendidih pada suhu seratus derajat Celcius."],
+            ["Do not touch the hot beaker directly.", "Jangan menyentuh gelas kimia panas secara langsung."],
+            ["Let us examine the cell under the microscope.", "Mari kita periksa sel di bawah mikroskop."],
+            ["What is your hypothesis for this experiment?", "Apa hipotesis kalian untuk percobaan ini?"],
+            ["Gravity pulls objects toward the Earth.", "Gravitasi menarik benda ke arah Bumi."],
+            ["Please label the parts of the flower.", "Silakan beri label pada bagian-bagian bunga."],
+            ["We will study the solar system today.", "Kita akan mempelajari tata surya hari ini."],
+            ["Wash your hands after handling chemicals.", "Cuci tangan setelah memegang bahan kimia."],
+            ["Oxygen is essential for human respiration.", "Oksigen sangat penting bagi pernapasan manusia."],
+            ["Measure the temperature using a thermometer.", "Ukur suhu menggunakan termometer."],
+            ["Energy cannot be created or destroyed.", "Energi tidak dapat diciptakan atau dimusnahkan."],
+            ["Please describe the water cycle process.", "Silakan jelaskan proses siklus air."],
+            ["Check the electrical circuit connection.", "Periksa sambungan rangkaian listrik tersebut."],
+            ["Metals are good conductors of heat.", "Logam adalah penghantar panas yang baik."],
+            ["Separate the solid from the liquid carefully.", "Pisahkan zat padat dari zat cair dengan hati-hati."],
+            ["We should protect endangered animal species.", "Kita harus melindungi spesies hewan yang terancam punah."],
+            ["State the conclusion of your lab report.", "Nyatakan kesimpulan dari laporan praktikum kalian."],
+            ["Clean up your lab station after finishing.", "Bersihkan meja laboratorium setelah selesai."],
+            ["Light travels faster than sound.", "Cahaya merambat lebih cepat daripada bunyi."],
+            ["Compare solid, liquid, and gas states.", "Bandingkan wujud padat, cair, dan gas."],
+            ["Please handle the glass equipment gently.", "Peganglah peralatan kaca dengan hati-hati."],
+            ["The heart pumps blood throughout the body.", "Jantung memompa darah ke seluruh tubuh."],
+            ["Recycling helps reduce environmental pollution.", "Daur ulang membantu mengurangi pencemaran lingkungan."],
+            ["What caused the color change here?", "Apa yang menyebabkan perubahan warna di sini?"],
+            ["Follow every step in the lab procedure.", "Ikuti setiap langkah dalam prosedur laboratorium."],
+            ["Science helps us understand the natural world.", "IPA membantu kita memahami alam semesta."]
+        ]
+    },
+    {
+        id: "ips", name: "Ilmu Pengetahuan Sosial (IPS)", icon: "fa-earth-asia", color: "bg-orange-600", light: "bg-orange-50 text-orange-700",
+        items: [
+            ["We will study the local economy.", "Kita akan mempelajari ekonomi lokal."],
+            ["Please open your map of Indonesia.", "Silakan buka peta Indonesia kalian."],
+            ["Find the capital city on the map.", "Temukan ibu kota pada peta tersebut."],
+            ["Trade connects different regions together.", "Perdagangan menghubungkan berbagai daerah."],
+            ["Let us discuss the history of our province.", "Mari kita diskusikan sejarah provinsi kita."],
+            ["Natural resources must be used wisely.", "Sumber daya alam harus digunakan dengan bijak."],
+            ["Compare traditional and modern markets.", "Bandingkan pasar tradisional dan pasar modern."],
+            ["Please explain the causes of this event.", "Silakan jelaskan penyebab dari peristiwa ini."],
+            ["Population growth affects city infrastructure.", "Pertumbuhan penduduk memengaruhi infrastruktur kota."],
+            ["Tourism supports the local community income.", "Pariwisata mendukung pendapatan masyarakat lokal."],
+            ["Identify the compass directions on the chart.", "Identifikasi arah mata angin pada peta."],
+            ["Supply and demand influence market prices.", "Penawaran dan permintaan memengaruhi harga pasar."],
+            ["Respect the cultural diversity of Indonesia.", "Hormati keberagaman budaya Indonesia."],
+            ["Please read the historical timeline carefully.", "Silakan baca garis waktu sejarah dengan saksama."],
+            ["Agriculture is vital for food security.", "Pertanian sangat penting bagi ketahanan pangan."],
+            ["We should learn from past historical events.", "Kita harus belajar dari peristiwa sejarah masa lalu."],
+            ["Discuss how climate affects daily life.", "Diskusikan bagaimana iklim memengaruhi kehidupan sehari-hari."],
+            ["Please locate the equator line.", "Silakan temukan garis khatulistiwa."],
+            ["Social interaction happens every day.", "Interaksi sosial terjadi setiap hari."],
+            ["What are the main exports of Indonesia?", "Apa saja ekspor utama Indonesia?"],
+            ["Please draw a simple economic cycle.", "Silakan gambar siklus ekonomi sederhana."],
+            ["International trade helps nations grow.", "Perdagangan internasional membantu negara berkembang."],
+            ["We must preserve our local traditions.", "Kita harus melestarikan tradisi lokal kita."],
+            ["Explain the difference between needs and wants.", "Jelaskan perbedaan antara kebutuhan dan keinginan."],
+            ["Saving money helps secure your future.", "Menabung membantu mengamankan masa depan kalian."],
+            ["Observe the geographic features of this island.", "Amati ciri-ciri geografis pulau ini."],
+            ["Please present your group research findings.", "Silakan presentasikan hasil penelitian kelompok kalian."],
+            ["Urbanization brings both benefits and challenges.", "Urbanisasi membawa manfaat sekaligus tantangan."],
+            ["ASEAN promotes cooperation in Southeast Asia.", "ASEAN mendorong kerja sama di Asia Tenggara."],
+            ["Understanding society makes us wiser citizens.", "Memahami masyarakat membuat kita menjadi warga yang lebih bijak."]
+        ]
+    },
+    {
+        id: "bing", name: "Bahasa Inggris", icon: "fa-language", color: "bg-sky-600", light: "bg-sky-50 text-sky-700",
+        items: [
+            ["Please repeat the sentence after me.", "Silakan ulangi kalimat ini setelah saya."],
+            ["Pay attention to the word pronunciation.", "Perhatikan pelafalan kata tersebut."],
+            ["Let us practice this dialogue in pairs.", "Mari kita latih dialog ini secara berpasangan."],
+            ["Use the simple past tense here.", "Gunakan bentuk lampau sederhana di sini."],
+            ["Can you spell that English word?", "Bisakah kamu mengeja kata Bahasa Inggris itu?"],
+            ["Try to speak English during this class.", "Cobalah berbicara Bahasa Inggris selama kelas ini."],
+            ["What is the synonym of this word?", "Apa sinonim dari kata ini?"],
+            ["Please answer using a complete sentence.", "Silakan jawab menggunakan kalimat lengkap."],
+            ["Listen to the audio recording carefully.", "Dengarkan rekaman audio dengan saksama."],
+            ["Fill in the blanks with correct verbs.", "Isilah titik-titik dengan kata kerja yang benar."],
+            ["We will learn new adjectives today.", "Kita akan belajar kata sifat baru hari ini."],
+            ["Do not worry about making small mistakes.", "Jangan khawatir membuat kesalahan kecil."],
+            ["Read the text aloud with clear voice.", "Baca teks dengan lantang dan suara jelas."],
+            ["Match the words with their meanings.", "Cocokkan kata-kata dengan artinya."],
+            ["Make five sentences using these words.", "Buat lima kalimat menggunakan kata-kata ini."],
+            ["Please translate this phrase into Indonesian.", "Silakan terjemahkan frasa ini ke Bahasa Indonesia."],
+            ["Let us check the grammar together.", "Mari kita periksa tata bahasanya bersama."],
+            ["Switch roles and practice again.", "Tukar peran dan berlatih lagi."],
+            ["Who can guess the meaning from context?", "Siapa yang bisa menebak artinya dari konteks?"],
+            ["Write a short email to your friend.", "Tulis email singkat kepada temanmu."],
+            ["Your English speaking is improving fast.", "Kemampuan berbicara Bahasa Inggrismu meningkat pesat."],
+            ["Please underline all the irregular verbs.", "Garis bawahi semua kata kerja tidak beraturan."],
+            ["Ask your partner three simple questions.", "Tanyakan tiga pertanyaan sederhana kepada pasanganmu."],
+            ["Keep a vocabulary notebook every day.", "Pelihara buku catatan kosakata setiap hari."],
+            ["We will watch a short English video.", "Kita akan menonton video Bahasa Inggris singkat."],
+            ["Focus on the main message first.", "Fokuslah pada pesan utama terlebih dahulu."],
+            ["Speak slowly and clearly, please.", "Tolong berbicara dengan pelan dan jelas."],
+            ["Great job with your presentation today!", "Kerja bagus untuk presentasimu hari ini!"],
+            ["Practice listening to English songs daily.", "Berlatihlah mendengarkan lagu Bahasa Inggris setiap hari."],
+            ["Confidence comes from regular practice.", "Kepercayaan diri datang dari latihan rutin."]
+        ]
+    },
+    {
+        id: "pjok", name: "PJOK (Olahraga)", icon: "fa-person-running", color: "bg-green-600", light: "bg-green-50 text-green-700",
+        items: [
+            ["You must warm up before exercising.", "Kalian harus melakukan pemanasan sebelum berolahraga."],
+            ["Line up in two straight rows.", "Berbarislah menjadi dua banjar yang lurus."],
+            ["Stretch your arms and legs slowly.", "Regangkan lengan dan kaki kalian perlahan."],
+            ["Let us jog around the field twice.", "Mari kita lari santai mengelilingi lapangan dua kali."],
+            ["Pass the ball to your teammate.", "Oper bola kepada rekan satu tim kalian."],
+            ["Drink enough water to stay hydrated.", "Minumlah air yang cukup agar tetap terhidrasi."],
+            ["Follow the rules of the game fairly.", "Ikuti peraturan permainan secara adil."],
+            ["Keep your back straight during push-ups.", "Jaga punggung tetap lurus saat push-up."],
+            ["Let us cool down after the match.", "Mari kita lakukan pendinginan setelah pertandingan."],
+            ["Take a deep breath in and out.", "Tarik napas dalam-dalam lalu embuskan."],
+            ["Please wear your sports uniform properly.", "Silakan kenakan seragam olahraga dengan rapi."],
+            ["Watch your step on the wet grass.", "Hati-hati melangkah di rumput yang basah."],
+            ["Teamwork wins the game, not individuals.", "Kerja sama tim memenangkan permainan, bukan individu."],
+            ["Ready, set, go!", "Bersedia, siap, mulai!"],
+            ["Stop immediately when I blow the whistle.", "Berhenti segera saat saya meniup peluit."],
+            ["Good sportsmanship is more important than winning.", "Sportivitas lebih penting daripada kemenangan."],
+            ["Jump high and land softly on both feet.", "Lompat tinggi dan mendarat lembut dengan kedua kaki."],
+            ["Do not push your friends while running.", "Jangan mendorong teman saat berlari."],
+            ["We will practice badminton serves today.", "Kita akan berlatih servis bulu tangkis hari ini."],
+            ["Shake hands with the opposing team.", "Berjabat tanganlah dengan tim lawan."],
+            ["Tell me immediately if you feel dizzy.", "Beri tahu saya segera jika kalian merasa pusing."],
+            ["Rest for five minutes in the shade.", "Istirahat selama lima menit di tempat teduh."],
+            ["Return all the sports equipment neatly.", "Kembalikan semua peralatan olahraga dengan rapi."],
+            ["Count from one to eight together.", "Hitung dari satu sampai delapan bersama-sama."],
+            ["Focus on your balance and posture.", "Fokus pada keseimbangan dan postur tubuh kalian."],
+            ["Let us play volleyball after warming up.", "Mari kita bermain voli setelah pemanasan."],
+            ["Regular exercise keeps our bodies healthy.", "Olahraga teratur menjaga tubuh kita tetap sehat."],
+            ["Encourage your teammates with positive words.", "Semangati rekan tim dengan kata-kata positif."],
+            ["Tie your shoelaces tightly before running.", "Ikat tali sepatu dengan kencang sebelum berlari."],
+            ["Great effort today, everyone!", "Usaha yang hebat hari ini, semuanya!"]
+        ]
+    },
+    {
+        id: "informatika", name: "Informatika", icon: "fa-laptop-code", color: "bg-cyan-600", light: "bg-cyan-50 text-cyan-700",
+        items: [
+            ["You should save your file.", "Kalian harus menyimpan berkas kalian."],
+            ["Please turn on your computer now.", "Silakan nyalakan komputer kalian sekarang."],
+            ["Open the web browser on your screen.", "Buka peramban web di layar kalian."],
+            ["Do not share your password with anyone.", "Jangan bagikan kata sandi kepada siapa pun."],
+            ["Click the save icon frequently.", "Klik ikon simpan secara berkala."],
+            ["Type your name in the document header.", "Ketik nama kalian pada bagian atas dokumen."],
+            ["We will learn basic coding today.", "Kita akan belajar pemrograman dasar hari ini."],
+            ["Check your internet connection first.", "Periksa koneksi internet kalian terlebih dahulu."],
+            ["Please create a new folder on desktop.", "Silakan buat folder baru di desktop."],
+            ["Copy and paste this line of code.", "Salin dan tempel baris kode ini."],
+            ["Avoid eating or drinking near computers.", "Hindari makan atau minum di dekat komputer."],
+            ["Use strong passwords to stay safe online.", "Gunakan kata sandi kuat agar tetap aman secara daring."],
+            ["Please print your final project report.", "Silakan cetak laporan proyek akhir kalian."],
+            ["Let us debug this program error together.", "Mari kita perbaiki kesalahan program ini bersama."],
+            ["Backup your important data regularly.", "Cadangkan data penting kalian secara rutin."],
+            ["Close all applications before shutting down.", "Tutup semua aplikasi sebelum mematikan komputer."],
+            ["Insert a table into your spreadsheet.", "Sisipkan tabel ke dalam lembar kerja kalian."],
+            ["We should use social media responsibly.", "Kita harus menggunakan media sosial secara bertanggung jawab."],
+            ["Check for spelling errors in your slides.", "Periksa kesalahan ejaan pada slide kalian."],
+            ["Upload your assignment to the folder.", "Unggah tugas kalian ke dalam folder."],
+            ["Do not click suspicious links or pop-ups.", "Jangan klik tautan atau pop-up yang mencurigakan."],
+            ["Please use the keyboard shortcut Ctrl+S.", "Silakan gunakan pintasan papan ketik Ctrl+S."],
+            ["Design a clean and readable presentation.", "Rancang presentasi yang bersih dan mudah dibaca."],
+            ["Let us test the algorithm step by step.", "Mari kita uji algoritmanya langkah demi langkah."],
+            ["Keep your workstation clean and tidy.", "Jaga meja kerja komputer tetap bersih dan rapi."],
+            ["Respect copyright rules when using images.", "Hormati aturan hak cipta saat menggunakan gambar."],
+            ["Please log out of your account.", "Silakan keluar dari akun kalian."],
+            ["Turn off the monitor before leaving.", "Matikan monitor sebelum meninggalkan ruangan."],
+            ["Technology should help us learn better.", "Teknologi seharusnya membantu kita belajar lebih baik."],
+            ["Raise your hand if your computer freezes.", "Angkat tangan jika komputer kalian macet."]
+        ]
+    },
+    {
+        id: "musik", name: "Seni Musik", icon: "fa-music", color: "bg-purple-600", light: "bg-purple-50 text-purple-700",
+        items: [
+            ["We will practice this song together.", "Kita akan melatih lagu ini bersama-sama."],
+            ["Listen to the rhythm and tempo.", "Dengarkan irama dan temponya."],
+            ["Let us clap our hands to the beat.", "Mari kita bertepuk tangan mengikuti ketukan."],
+            ["Sing with clear and relaxed voice.", "Bernyanyilah dengan suara yang jelas dan santai."],
+            ["Follow the conductor's hand movements.", "Ikuti gerakan tangan dirigen."],
+            ["Please sit straight while singing.", "Silakan duduk tegak saat bernyanyi."],
+            ["Play the melody slowly at first.", "Mainkan melodinya dengan pelan terlebih dahulu."],
+            ["Let us practice the C major scale.", "Mari kita latih tangga nada C mayor."],
+            ["Take a breath before the chorus.", "Ambil napas sebelum bagian reff."],
+            ["Listen carefully to your group harmony.", "Dengarkan dengan saksama harmoni kelompok kalian."],
+            ["Start from the beginning of the song.", "Mulai dari awal lagu."],
+            ["Hold the last note for four beats.", "Tahan nada terakhir selama empat ketukan."],
+            ["Please tune your guitar before playing.", "Silakan stem gitar kalian sebelum bermain."],
+            ["Keep a steady tempo throughout the verse.", "Jaga tempo tetap stabil sepanjang bait."],
+            ["We will learn traditional Indonesian music.", "Kita akan mempelajari musik tradisional Indonesia."],
+            ["Sing softly during the quiet part.", "Bernyanyilah dengan lembut pada bagian yang tenang."],
+            ["Give more energy during the refrain.", "Berikan lebih banyak energi pada bagian refrain."],
+            ["Please read the musical notes carefully.", "Silakan baca notasi musik dengan saksama."],
+            ["One, two, three, sing!", "Satu, dua, tiga, nyanyi!"],
+            ["Enjoy the music and express your feelings.", "Nikmati musiknya dan ekspresikan perasaan kalian."],
+            ["Let us try that difficult measure again.", "Mari kita coba birama yang sulit itu lagi."],
+            ["Blend your voice with your neighbors.", "Padukan suara kalian dengan teman di sebelah."],
+            ["Handle the musical instruments with care.", "Peganglah alat musik dengan hati-hati."],
+            ["Who would like to sing the solo part?", "Siapa yang ingin menyanyikan bagian solo?"],
+            ["Watch the dynamics in this sheet music.", "Perhatikan dinamika pada partitur musik ini."],
+            ["Music brings joy and unity to everyone.", "Musik membawa kegembiraan dan persatuan bagi semua."],
+            ["Put the instruments back in their cases.", "Masukkan kembali alat musik ke dalam wadahnya."],
+            ["Smile while you are performing on stage.", "Tersenyumlah saat tampil di atas panggung."],
+            ["Applaud your friends for their great performance.", "Beri tepuk tangan untuk penampilan hebat teman kalian."],
+            ["Wonderful harmony, class!", "Harmoni yang indah, kelas!"]
+        ]
+    },
+    {
+        id: "bk", name: "Bimbingan Konseling", icon: "fa-hand-holding-heart", color: "bg-pink-600", light: "bg-pink-50 text-pink-700",
+        items: [
+            ["I am here to listen to you.", "Saya di sini untuk mendengarkan kalian."],
+            ["Your feelings are valid and important.", "Perasaan kalian valid dan penting."],
+            ["Everything we discuss here is confidential.", "Semua yang kita bicarakan di sini bersifat rahasia."],
+            ["Take your time, no need to rush.", "Ambil waktu kalian, tidak perlu terburu-buru."],
+            ["How are you feeling today?", "Bagaimana perasaanmu hari ini?"],
+            ["You can talk to me anytime.", "Kamu bisa berbicara kepada saya kapan saja."],
+            ["Let us find a good solution together.", "Mari kita temukan solusi yang baik bersama."],
+            ["Believe in your own strengths and talents.", "Percayalah pada kekuatan dan bakat dirimu sendiri."],
+            ["It is okay to ask for help.", "Tidak apa-apa untuk meminta bantuan."],
+            ["Set small and realistic goals every week.", "Tetapkan tujuan kecil dan realistis setiap minggu."],
+            ["Manage your study time wisely.", "Aturlah waktu belajar kalian dengan bijak."],
+            ["Choose friends who support your growth.", "Pilihlah teman yang mendukung perkembanganmu."],
+            ["Do not compare yourself to others.", "Jangan membandingkan dirimu dengan orang lain."],
+            ["Stay calm and take three deep breaths.", "Tetap tenang dan tarik tiga napas dalam-dalam."],
+            ["Talk respectfully when solving conflicts.", "Berbicaralah dengan hormat saat menyelesaikan konflik."],
+            ["You are capable of achieving great things.", "Kamu mampu mencapai hal-hal hebat."],
+            ["Let us explore your future career interests.", "Mari kita jelajahi minat karier masa depanmu."],
+            ["Always treat yourself with kindness.", "Selalu perlakukan dirimu sendiri dengan kebaikan."],
+            ["Focus on what you can control.", "Fokuslah pada hal-hal yang bisa kamu kendalikan."],
+            ["Thank you for trusting me today.", "Terima kasih sudah mempercayai saya hari ini."],
+            ["Sleep well to keep your mind fresh.", "Tidur yang cukup agar pikiran tetap segar."],
+            ["Balance your school work and hobbies.", "Seimbangkan tugas sekolah dan hobi kalian."],
+            ["Say no firmly to negative peer pressure.", "Katakan tidak dengan tegas pada pengaruh buruk teman."],
+            ["Write down three things you are grateful for.", "Tuliskan tiga hal yang kamu syukuri."],
+            ["Failure is a stepping stone to success.", "Kegagalan adalah batu loncatan menuju kesuksesan."],
+            ["Be proud of your daily progress.", "Banggalah dengan kemajuanmu setiap hari."],
+            ["We will review your progress next week.", "Kita akan meninjau kemajuanmu minggu depan."],
+            ["Remember that you are never alone.", "Ingatlah bahwa kamu tidak pernah sendirian."],
+            ["Speak kindly to your classmates.", "Berbicaralah dengan ramah kepada teman sekelasmu."],
+            ["Have a peaceful and positive day.", "Semoga harimu damai dan penuh hal positif."]
+        ]
+    }
+];
+
+const staffData = [
+    {
+        id: "security", name: "Security", icon: "fa-shield-halved", color: "bg-slate-700", light: "bg-slate-100 text-slate-800",
+        items: [
+            ["You must show your visitor pass.", "Anda harus menunjukkan kartu tamu."],
+            ["Good morning, welcome to our school.", "Selamat pagi, selamat datang di sekolah kami."],
+            ["Please sign the guest book here.", "Silakan isi buku tamu di sini."],
+            ["Park your motorcycle in the parking area.", "Parkirkan motor Anda di area parkir."],
+            ["Please wear your helmet properly.", "Silakan kenakan helm Anda dengan benar."],
+            ["Drive slowly inside the school area.", "Berkendaralah pelan di dalam area sekolah."],
+            ["Wait a moment at the security post.", "Tunggu sebentar di pos keamanan."],
+            ["Whom would you like to meet?", "Siapa yang ingin Anda temui?"],
+            ["The principal's office is on the first floor.", "Ruang kepala sekolah berada di lantai satu."],
+            ["Please walk safely on the sidewalk.", "Silakan berjalan dengan aman di trotoar."],
+            ["Do not leave the school gate without permission.", "Jangan meninggalkan gerbang sekolah tanpa izin."],
+            ["Show your permission slip, please.", "Tolong tunjukkan surat izin keluar kalian."],
+            ["Be careful when crossing the road.", "Hati-hati saat menyeberang jalan."],
+            ["The school gate closes at seven fifteen.", "Gerbang sekolah ditutup pukul tujuh lima belas."],
+            ["Please keep the entrance clear.", "Tolong jaga area pintu masuk tetap kosong."],
+            ["Lock your bicycle safely.", "Kunci sepeda kalian dengan aman."],
+            ["Parents can wait in the waiting area.", "Orang tua dapat menunggu di ruang tunggu."],
+            ["Thank you for your cooperation.", "Terima kasih atas kerja sama Anda."],
+            ["Have a safe trip home.", "Hati-hati di jalan pulang."],
+            ["Stay safe and follow school rules.", "Tetap aman dan patuhi peraturan sekolah."]
+        ]
+    },
+    {
+        id: "cleaning", name: "Cleaning Service", icon: "fa-broom", color: "bg-teal-600", light: "bg-teal-50 text-teal-700",
+        items: [
+            ["I am cleaning this classroom.", "Saya sedang membersihkan ruang kelas ini."],
+            ["Be careful, the floor is wet.", "Hati-hati, lantainya basah."],
+            ["Please throw trash in the bin.", "Tolong buang sampah di tempat sampah."],
+            ["Put the plastic bottles in the recycling bin.", "Masukkan botol plastik ke tempat daur ulang."],
+            ["Please lift your chairs onto the desk.", "Silakan angkat kursi kalian ke atas meja."],
+            ["I need to sweep the floor now.", "Saya perlu menyapu lantai sekarang."],
+            ["Excuse me, may I mop here?", "Permisi, bolehkah saya mengepel di sini?"],
+            ["Please keep the toilet clean.", "Tolong jaga kebersihan toilet."],
+            ["Flush the toilet after using it.", "Siram toilet setelah digunakan."],
+            ["I will refill the hand soap soon.", "Saya akan segera mengisi ulang sabun tangan."],
+            ["Please wipe your shoes before entering.", "Silakan bersihkan sepatu sebelum masuk."],
+            ["Do not write on the classroom walls.", "Jangan mencoret-coret dinding kelas."],
+            ["Close the windows before leaving.", "Tutup jendela sebelum pulang."],
+            ["Turn off the lights when not in use.", "Matikan lampu saat tidak digunakan."],
+            ["Let us keep our school green and clean.", "Mari kita jaga sekolah tetap hijau dan bersih."],
+            ["Thank you for keeping your desk tidy.", "Terima kasih sudah menjaga meja tetap rapi."],
+            ["I found this pencil case in the corridor.", "Saya menemukan tempat pensil ini di koridor."],
+            ["Do not walk on the newly mopped floor.", "Jangan berjalan di lantai yang baru dipel."],
+            ["The cleaning tools are in the storage room.", "Alat kebersihan ada di gudang."],
+            ["Have a clean and healthy day.", "Semoga hari kalian bersih dan sehat."]
+        ]
+    },
+    {
+        id: "kantin", name: "Petugas Kantin", icon: "fa-utensils", color: "bg-amber-500", light: "bg-amber-50 text-amber-800",
+        items: [
+            ["Would you like some rice?", "Apakah kamu mau nasi?"],
+            ["What would you like to order today?", "Apa yang ingin kamu pesan hari ini?"],
+            ["Please queue in a neat line.", "Silakan mengantre dengan barisan rapi."],
+            ["Wait a moment for your food.", "Tunggu sebentar untuk makananmu."],
+            ["Here is your meal, enjoy it.", "Ini makananmu, selamat menikmati."],
+            ["The total price is ten thousand rupiah.", "Total harganya sepuluh ribu rupiah."],
+            ["Here is your change.", "Ini uang kembalianmu."],
+            ["Thank you for paying with exact money.", "Terima kasih sudah membayar dengan uang pas."],
+            ["Would you like hot or iced tea?", "Kamu mau teh panas atau es teh?"],
+            ["The fried noodles are ready now.", "Mi gorengnya sudah siap sekarang."],
+            ["Please return your plate after eating.", "Silakan kembalikan piringmu setelah makan."],
+            ["Put the spoons and forks in the basket.", "Taruh sendok dan garpu di keranjang."],
+            ["Wash your hands before buying food.", "Cuci tangan sebelum membeli makanan."],
+            ["We sell healthy snacks and fruit.", "Kami menjual camilan sehat dan buah."],
+            ["Sorry, that menu is sold out today.", "Maaf, menu itu sudah habis hari ini."],
+            ["Do you need a napkin?", "Apakah kamu butuh tisu?"],
+            ["Be careful, the soup is very hot.", "Hati-hati, supnya sangat panas."],
+            ["Please sit neatly at the canteen table.", "Silakan duduk rapi di meja kantin."],
+            ["Thank you for buying here.", "Terima kasih sudah membeli di sini."],
+            ["Come back again tomorrow.", "Datang lagi besok ya."]
+        ]
+    },
+    {
+        id: "pustakawan", name: "Pustakawan", icon: "fa-book", color: "bg-indigo-700", light: "bg-indigo-50 text-indigo-800",
+        items: [
+            ["You must return the book on time.", "Kalian harus mengembalikan buku tepat waktu."],
+            ["Welcome to the school library.", "Selamat datang di perpustakaan sekolah."],
+            ["Please keep your voice quiet here.", "Tolong jaga suara kalian tetap tenang di sini."],
+            ["May I see your library card?", "Bolehkah saya melihat kartu perpustakaanmu?"],
+            ["You can borrow two books for one week.", "Kamu boleh meminjam dua buku selama satu minggu."],
+            ["Check the due date inside the cover.", "Periksa tanggal jatuh tempo di dalam sampul."],
+            ["Please do not eat or drink inside.", "Tolong jangan makan atau minum di dalam."],
+            ["Put the books back on the shelf.", "Kembalikan buku ke atas rak."],
+            ["The science section is over there.", "Bagian buku IPA ada di sebelah sana."],
+            ["Please take good care of this book.", "Tolong jaga buku ini dengan baik."],
+            ["Do not fold the book pages.", "Jangan melipat halaman buku."],
+            ["Are you looking for a specific novel?", "Apakah kamu mencari novel tertentu?"],
+            ["I will scan the barcode now.", "Saya akan memindai kode batangnya sekarang."],
+            ["This book is overdue by two days.", "Buku ini terlambat dikembalikan dua hari."],
+            ["Do you want to extend your loan?", "Apakah kamu ingin memperpanjang pinjaman?"],
+            ["Happy reading, everyone!", "Selamat membaca, semuanya!"],
+            ["Sign your name in the visitor log.", "Tulis namamu di buku pengunjung."],
+            ["Turn your phone to silent mode.", "Ubah ponsel kalian ke mode senyap."],
+            ["We have new English storybooks today.", "Kami punya buku cerita Bahasa Inggris baru hari ini."],
+            ["Thank you for visiting the library.", "Terima kasih sudah mengunjungi perpustakaan."]
+        ]
+    },
+    {
+        id: "bendahara", name: "Bendahara", icon: "fa-wallet", color: "bg-emerald-700", light: "bg-emerald-50 text-emerald-800",
+        items: [
+            ["I will record your payment.", "Saya akan mencatat pembayaran Anda."],
+            ["Good morning, how can I help you?", "Selamat pagi, ada yang bisa saya bantu?"],
+            ["Here is your official payment receipt.", "Ini kuitansi pembayaran resmi Anda."],
+            ["Please keep this receipt safely.", "Tolong simpan kuitansi ini dengan aman."],
+            ["Check the amount before signing.", "Periksa jumlahnya sebelum menandatangani."],
+            ["The tuition fee is due every month.", "Uang sekolah jatuh tempo setiap bulan."],
+            ["You can pay by cash or transfer.", "Anda dapat membayar tunai atau transfer."],
+            ["Please show the transfer proof.", "Tolong tunjukkan bukti transfer."],
+            ["Let me count the money carefully.", "Biarkan saya menghitung uangnya dengan teliti."],
+            ["Your payment for this month is complete.", "Pembayaran Anda untuk bulan ini sudah lunas."],
+            ["Please write the student's full name.", "Silakan tulis nama lengkap siswa."],
+            ["Mention your class and student number.", "Sebutkan kelas dan nomor induk siswa."],
+            ["I will stamp your payment card now.", "Saya akan mencap kartu pembayaran Anda sekarang."],
+            ["Thank you for paying on time.", "Terima kasih telah membayar tepat waktu."],
+            ["Wait a moment for my signature.", "Tunggu sebentar untuk tanda tangan saya."],
+            ["The finance office closes at two o'clock.", "Ruang keuangan tutup pukul dua siang."],
+            ["Please bring the invoice tomorrow.", "Silakan bawa tagihannya besok."],
+            ["Everything is recorded correctly.", "Semuanya sudah tercatat dengan benar."],
+            ["Feel free to ask if you have questions.", "Jangan ragu bertanya jika ada pertanyaan."],
+            ["Have a wonderful day ahead.", "Semoga hari Anda menyenangkan."]
+        ]
+    },
+    {
+        id: "ktu", name: "Kepala Tata Usaha", icon: "fa-file-signature", color: "bg-blue-800", light: "bg-blue-50 text-blue-900",
+        items: [
+            ["Please submit your documents.", "Silakan kumpulkan dokumen Anda."],
+            ["Fill out this administration form completely.", "Isi formulir administrasi ini dengan lengkap."],
+            ["Attach a copy of your ID card.", "Lampirkan fotokopi kartu identitas Anda."],
+            ["The letter will be ready tomorrow morning.", "Suratnya akan siap besok pagi."],
+            ["Please take a seat while waiting.", "Silakan duduk sambil menunggu."],
+            ["I need the principal's approval first.", "Saya memerlukan persetujuan kepala sekolah dulu."],
+            ["Check your personal data carefully.", "Periksa data pribadi Anda dengan teliti."],
+            ["Please sign at the bottom of the page.", "Silakan tanda tangan di bagian bawah halaman."],
+            ["We will process your request immediately.", "Kami akan segera memproses permintaan Anda."],
+            ["The office hours are from seven to three.", "Jam kantor mulai pukul tujuh hingga tiga."],
+            ["Please bring the original certificate.", "Silakan bawa sertifikat aslinya."],
+            ["This document needs an official stamp.", "Dokumen ini memerlukan stempel resmi."],
+            ["Write your active phone number here.", "Tulis nomor telepon aktif Anda di sini."],
+            ["Your student certificate is ready now.", "Surat keterangan siswa Anda sudah siap."],
+            ["Thank you for updating your school records.", "Terima kasih sudah memperbarui data sekolah."],
+            ["Please send the report by email.", "Silakan kirim laporan melalui email."],
+            ["We will announce the schedule soon.", "Kami akan segera mengumumkan jadwalnya."],
+            ["Please keep our administration files neat.", "Tolong jaga berkas administrasi tetap rapi."],
+            ["Thank you for your patience.", "Terima kasih atas kesabaran Anda."],
+            ["Good luck with your administration process.", "Semoga lancar urusan administrasinya."]
+        ]
+    }
+];
+
+// Simple phonetic generator helper for subject/staff items
+function autoPhonetic(str) {
+    return str.toLowerCase().replace(/[.,!?]/g, '').split(' ').slice(0, 8).join(' ') + (str.split(' ').length > 8 ? '...' : '');
+}
+
+// =========================================================================
+// 2. STATE & PERSISTENCE (localStorage)
+// =========================================================================
+let state = {
+    currentView: 'home',
+    selectedSubject: 'matematika',
+    selectedStaff: 'security',
+    selectedSimTheme: 0,
+    voiceGender: 'female', // 'female' | 'male'
+    speechRate: 1.00,
+    learned: JSON.parse(localStorage.getItem('bs_learned') || '[]'),
+    quizScore: parseInt(localStorage.getItem('bs_quiz_score') || '0', 10),
+    quizCount: parseInt(localStorage.getItem('bs_quiz_count') || '0', 10),
+    history: JSON.parse(localStorage.getItem('bs_history') || '[]')
+};
+
+function saveState() {
+    localStorage.setItem('bs_learned', JSON.stringify(state.learned));
+    localStorage.setItem('bs_quiz_score', String(state.quizScore));
+    localStorage.setItem('bs_quiz_count', String(state.quizCount));
+    localStorage.setItem('bs_history', JSON.stringify(state.history.slice(-20)));
+    const countEl = document.getElementById('header-learned-count');
+    if (countEl) countEl.textContent = state.learned.length;
+}
+
+function addHistory(text) {
+    const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    state.history.push(`[${time}] ${text}`);
+    saveState();
+}
+
+function showToast(msg, type = 'success') {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    const toastIcon = document.getElementById('toast-icon');
+    if (!toast || !toastMsg || !toastIcon) return;
+    toastMsg.textContent = msg;
+    toastIcon.className = type === 'success'
+        ? 'fa-solid fa-circle-check text-emerald-400'
+        : 'fa-solid fa-circle-info text-sky-400';
+    toast.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+}
+
+function toggleLearned(key) {
+    const idx = state.learned.indexOf(key);
+    if (idx > -1) {
+        state.learned.splice(idx, 1);
+    } else {
+        state.learned.push(key);
+        addHistory(`Mempelajari ungkapan: "${key}"`);
+        showToast('Ditandai sebagai sudah dikuasai!');
+    }
+    saveState();
+    renderView();
+}
+
+// =========================================================================
+// 3. AUDIO ENGINE (American English - Clear & Firm)
+// =========================================================================
+function getBestVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const usVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en-us'));
+    const pool = usVoices.length ? usVoices : voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (!pool.length) return null;
+
+    if (state.voiceGender === 'male') {
+        const maleMatch = pool.find(v => /david|mark|guy|christopher|eric|alex|google us english male|male/i.test(v.name));
+        return maleMatch || pool[0];
+    } else {
+        const femaleMatch = pool.find(v => /aria|jenny|zira|samantha|victoria|google us english|female/i.test(v.name));
+        return femaleMatch || pool[0];
+    }
+}
+
+function updateVoiceInfo() {
+    const info = document.getElementById('active-voice-info');
+    const v = getBestVoice();
+    if (info && v) {
+        info.innerHTML = `<i class="fa-solid fa-wave-square mr-1"></i> ${v.name.replace('Microsoft ', '').replace('Google ', '').slice(0, 18)}`;
+    }
+}
+
+function setVoiceGender(gender) {
+    state.voiceGender = gender;
+    const btnF = document.getElementById('btn-female');
+    const btnM = document.getElementById('btn-male');
+    if (btnF && btnM) {
+        if (gender === 'female') {
+            btnF.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold border border-blue-500 flex items-center gap-1 transition";
+            btnM.className = "px-2.5 py-1 rounded-lg bg-white text-blue-800 font-semibold border border-blue-200 hover:bg-blue-100 flex items-center gap-1 transition";
+        } else {
+            btnM.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold border border-blue-500 flex items-center gap-1 transition";
+            btnF.className = "px-2.5 py-1 rounded-lg bg-white text-blue-800 font-semibold border border-blue-200 hover:bg-blue-100 flex items-center gap-1 transition";
+        }
+    }
+    updateVoiceInfo();
+    showToast(`Suara diubah ke ${gender === 'female' ? 'Female' : 'Male'} (American English)`, 'info');
+}
+
+function setSpeechRate(val) {
+    state.speechRate = parseFloat(val);
+    const label = document.getElementById('speed-label');
+    if (label) label.textContent = `${state.speechRate.toFixed(2)}x`;
+}
+
+function stopAudio() {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
+}
+
+function speakText(text) {
+    if (!('speechSynthesis' in window)) {
+        showToast('Browser Anda belum mendukung Text-to-Speech.', 'info');
+        return;
+    }
+    stopAudio();
+
+    // Merapikan spasi dan mempertegas tanda baca agar jeda intonasi terdengar lebih jelas
+    const formattedText = text
+        .replace(/\s+/g, ' ')
+        .replace(/,\s*/g, ', ')
+        .replace(/\.\s*/g, '. ')
+        .replace(/\?\s*/g, '? ')
+        .replace(/!\s*/g, '! ')
+        .trim();
+
+    const utter = new SpeechSynthesisUtterance(formattedText);
+    utter.lang = 'en-US';
+
+    // Kecepatan sedikit lebih energik & dinamis untuk kesan bersemangat
+    utter.rate = Math.min(1.15, state.speechRate + 0.05);
+
+    // Nada suara (pitch) lebih cerah dan bersemangat
+    const isExclamation = formattedText.includes('!');
+    const isQuestion = formattedText.includes('?');
+    if (state.voiceGender === 'male') {
+        utter.pitch = isExclamation ? 1.05 : isQuestion ? 1.02 : 0.98;
+    } else {
+        utter.pitch = isExclamation ? 1.22 : isQuestion ? 1.18 : 1.14;
+    }
+
+    utter.volume = 1.0;
+    const voice = getBestVoice();
+    if (voice) utter.voice = voice;
+    window.speechSynthesis.speak(utter);
+    updateVoiceInfo();
+}
+
+// =========================================================================
+// 4. NAVIGATION & UI HELPERS
+// =========================================================================
+function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    sb.classList.toggle('-translate-x-full');
+    ov.classList.toggle('hidden');
+}
+
+function navigate(view) {
+    state.currentView = view;
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === view) {
+            btn.classList.add('active-nav');
+            btn.classList.remove('text-blue-100');
+        } else {
+            btn.classList.remove('active-nav');
+            btn.classList.add('text-blue-100');
+        }
+    });
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    if (window.innerWidth < 1024 && !sb.classList.contains('-translate-x-full')) {
+        sb.classList.add('-translate-x-full');
+        ov.classList.add('hidden');
+    }
+    renderView();
+}
+
+function renderExpressionCard(en, id, pr, ctx = '') {
+    const learned = state.learned.includes(en);
+    const safeEn = en.replace(/'/g, "\\'");
+    return `
+        <div class="bg-white rounded-2xl border ${learned ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} p-4 shadow-sm card-hover flex flex-col justify-between gap-3">
+            <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                    ${ctx ? `<span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">${ctx}</span>` : `<span></span>`}
+                    <button onclick="toggleLearned('${safeEn}')" class="text-xs font-semibold px-2.5 py-1 rounded-full border transition ${learned ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-500 border-slate-200 hover:border-emerald-400 hover:text-emerald-600'}">
+                        <i class="fa-solid ${learned ? 'fa-check' : 'fa-circle-check'} mr-1"></i>${learned ? 'Dikuasai' : 'Tandai'}
+                    </button>
+                </div>
+                <p class="font-bold text-slate-900 text-sm sm:text-base mt-1">"${en}"</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">${id}</p>
+                <p class="text-[11px] text-blue-700 font-mono bg-blue-50/70 inline-block px-2 py-0.5 rounded mt-2">
+                    <i class="fa-solid fa-ear-listen mr-1"></i> ${pr}
+                </p>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <button onclick="speakText('${safeEn}')" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-play"></i> Play Audio
+                </button>
+                <button onclick="speakText('${safeEn}')" title="Ulangi" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2 px-3 rounded-xl transition">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+// =========================================================================
+// 5. MAIN VIEW RENDERER
+// =========================================================================
+function renderView() {
+    const main = document.getElementById('main-content');
+    const title = document.getElementById('page-title');
+    const pct = Math.round((state.learned.length / 475) * 100);
+
+    if (state.currentView === 'home') {
+        title.textContent = "Home Dashboard";
+        main.innerHTML = `
+            <div class="max-w-6xl mx-auto space-y-6">
+                <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-sky-700 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row items-center gap-6">
+                    <!-- Logo SMPS Katolik Mater Inviolata dari Google Drive (Bersih Tanpa Bayangan Putih) -->
+                    <div class="shrink-0 flex items-center justify-center">
+                        <img src="https://drive.google.com/thumbnail?id=11RscCM66Q-VZecuvSiqpTPBbNmY9c7Xh&sz=w1600"
+                             alt="Logo SMPS Katolik Mater Inviolata"
+                             class="w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 object-contain rounded-xl"
+                             style="image-rendering: -webkit-optimize-contrast;"
+                             onerror="this.onerror=null; this.src='https://placehold.co/180x180/1e3a8a/fde047?text=MI';" />
+                    </div>
+                    <div class="text-center md:text-left">
+                        <span class="inline-block bg-amber-400 text-blue-950 text-xs font-bold px-3 py-1 rounded-full mb-3">Bilingual School Program</span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold leading-tight">SMPS KATOLIK MATER INVIOLATA - BILINGUAL SCHOOL – EVERYDAY ENGLISH TRAINING</h2>
+                        <p class="text-blue-100 text-sm sm:text-base mt-2 max-w-2xl"><em>Speak English, Build Confidence, Create a Bilingual School.</em> Pelatihan Bahasa Inggris praktis bagi seluruh guru mata pelajaran dan tenaga kependidikan.</p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-5">
+                            <button onclick="navigate('general')" class="bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow">
+                                <i class="fa-solid fa-play mr-1.5"></i> Mulai Belajar Sekarang
+                            </button>
+                            <button onclick="navigate('classroom-sim')" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-white/30 transition">
+                                <i class="fa-solid fa-comments mr-1.5"></i> Classroom Simulation (11 Tema)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-2xl font-extrabold text-blue-700">475</div>
+                        <div class="text-xs text-slate-500 font-medium mt-0.5">Total Ungkapan Praktis</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-2xl font-extrabold text-emerald-600">${state.learned.length}</div>
+                        <div class="text-xs text-slate-500 font-medium mt-0.5">Ungkapan Dikuasai (${pct}%)</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-2xl font-extrabold text-indigo-600">11</div>
+                        <div class="text-xs text-slate-500 font-medium mt-0.5">Mata Pelajaran × 30</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-2xl font-extrabold text-amber-500">6</div>
+                        <div class="text-xs text-slate-500 font-medium mt-0.5">Staf Sekolah × 20</div>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${[
+                        ['Level 1 – Basic English', 'Ungkapan dasar sekolah sehari-hari', 'general', 'fa-seedling', 'bg-blue-600'],
+                        ['Level 2 – Subject-Based', '11 mata pelajaran (330 kalimat)', 'subjects', 'fa-book-open', 'bg-indigo-600'],
+                        ['Level 3 – School Staff', '6 profesi staf sekolah (120 kalimat)', 'staff', 'fa-users-gear', 'bg-teal-600'],
+                        ['Level 4 – Daily School', 'Situasi bel, istirahat, doa & upacara', 'daily', 'fa-bell', 'bg-amber-500'],
+                        ['Level 5 – Classroom Sim', '11 tema dialog Teacher & Student', 'classroom-sim', 'fa-comments', 'bg-sky-600'],
+                        ['Level 6 – Practice & Quiz', 'Uji kemampuan & pelafalan langsung', 'practice', 'fa-puzzle-piece', 'bg-emerald-600']
+                    ].map(([lvl, desc, target, ic, bg]) => `
+                        <button onclick="navigate('${target}')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm card-hover text-left flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl ${bg} text-white flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid ${ic}"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">${lvl}</h3>
+                                <p class="text-xs text-slate-500 mt-1">${desc}</p>
+                            </div>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+    else if (state.currentView === 'general') {
+        title.textContent = "General Classroom English (25 Ungkapan)";
+        main.innerHTML = `
+            <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${generalExpressions.map(x => renderExpressionCard(x.en, x.id, x.pr, x.ctx)).join('')}
+            </div>
+        `;
+    }
+    else if (state.currentView === 'subjects') {
+        title.textContent = "Subject-Based English (11 Mapel × 30)";
+        const sub = subjectData.find(s => s.id === state.selectedSubject) || subjectData[0];
+        main.innerHTML = `
+            <div class="max-w-6xl mx-auto space-y-5">
+                <div class="flex flex-wrap gap-2">
+                    ${subjectData.map(s => `
+                        <button onclick="state.selectedSubject='${s.id}'; renderView();" class="px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition ${s.id === sub.id ? `${s.color} text-white shadow` : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">
+                            <i class="fa-solid ${s.icon}"></i> ${s.name}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${sub.items.map(([en, id]) => renderExpressionCard(en, id, autoPhonetic(en), sub.name)).join('')}
+                </div>
+            </div>
+        `;
+    }
+    else if (state.currentView === 'staff') {
+        title.textContent = "School Staff English (6 Staf × 20)";
+        const st = staffData.find(s => s.id === state.selectedStaff) || staffData[0];
+        main.innerHTML = `
+            <div class="max-w-6xl mx-auto space-y-5">
+                <div class="flex flex-wrap gap-2">
+                    ${staffData.map(s => `
+                        <button onclick="state.selectedStaff='${s.id}'; renderView();" class="px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition ${s.id === st.id ? `${s.color} text-white shadow` : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">
+                            <i class="fa-solid ${s.icon}"></i> ${s.name}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${st.items.map(([en, id]) => renderExpressionCard(en, id, autoPhonetic(en), st.name)).join('')}
+                </div>
+            </div>
+        `;
+    }
+    else if (state.currentView === 'daily') {
+        title.textContent = "Daily School Expressions";
+        const dailyItems = generalExpressions.slice(14);
+        main.innerHTML = `
+            <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${dailyItems.map(x => renderExpressionCard(x.en, x.id, x.pr, x.ctx)).join('')}
+            </div>
+        `;
+    }
+    else if (state.currentView === 'motivation') {
+        title.textContent = "Motivation Corner";
+        const quotes = [
+            ["Believe in yourself and you can do it.", "Percayalah pada dirimu sendiri dan kamu pasti bisa."],
+            ["Mistakes help us learn and grow better.", "Kesalahan membantu kita belajar dan berkembang lebih baik."],
+            ["Every small step leads to big success.", "Setiap langkah kecil membawa menuju kesuksesan besar."],
+            ["Never give up on practicing English daily.", "Jangan pernah menyerah berlatih Bahasa Inggris setiap hari."],
+            ["Your effort today builds your bright future.", "Usahamu hari ini membangun masa depanmu yang cerah."],
+            ["Be proud of every progress you make.", "Banggalah dengan setiap kemajuan yang kamu buat."]
+        ];
+        main.innerHTML = `
+            <div class="max-w-5xl mx-auto grid sm:grid-cols-2 gap-4">
+                ${quotes.map(([en, id]) => renderExpressionCard(en, id, autoPhonetic(en), 'Motivation')).join('')}
+            </div>
+        `;
+    }
+    else if (state.currentView === 'listen') {
+        title.textContent = "Listen and Repeat";
+        const sample = generalExpressions[Math.floor(Math.random() * generalExpressions.length)];
+        const safeEn = sample.en.replace(/'/g, "\\'");
+        main.innerHTML = `
+            <div class="max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm text-center space-y-5">
+                <span class="text-xs font-bold bg-blue-100 text-blue-700 px-3 py-1 rounded-full">${sample.ctx}</span>
+                <h3 class="text-2xl font-extrabold text-slate-900">"${sample.en}"</h3>
+                <p class="text-sm text-slate-600">${sample.id}</p>
+                <p class="text-xs font-mono text-blue-700 bg-blue-50 inline-block px-3 py-1 rounded-lg">${sample.pr}</p>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="speakText('${safeEn}')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Dengarkan
+                    </button>
+                    <button onclick="startSpeechCheck()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2">
+                        <i class="fa-solid fa-microphone"></i> Rekam & Ucapkan
+                    </button>
+                    <button onclick="renderView()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm px-5 py-2.5 rounded-xl">
+                        Kalimat Lain →
+                    </button>
+                </div>
+                <div id="lr-feedback" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700"></div>
+            </div>
+        `;
+    }
+    else if (state.currentView === 'practice') {
+        title.textContent = "Practice and Quiz";
+        const pool = generalExpressions;
+        const correct = pool[Math.floor(Math.random() * pool.length)];
+        const options = [correct.en];
+        while (options.length < 4) {
+            const pick = pool[Math.floor(Math.random() * pool.length)].en;
+            if (!options.includes(pick)) options.push(pick);
+        }
+        options.sort(() => Math.random() - 0.5);
+        main.innerHTML = `
+            <div class="max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">Pilih Ungkapan yang Tepat</span>
+                    <span class="text-xs font-bold text-slate-600">Skor: <strong class="text-emerald-600">${state.quizScore}</strong></span>
+                </div>
+                <p class="text-base sm:text-lg font-bold text-slate-900">Apa Bahasa Inggris dari: "${correct.id}"?</p>
+                <div class="space-y-2.5">
+                    ${options.map(opt => `
+                        <button onclick="checkQuizAnswer('${opt.replace(/'/g,"\\'")}', '${correct.en.replace(/'/g,"\\'")}')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-sm font-semibold text-slate-800 transition">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="quiz-feedback" class="hidden"></div>
+            </div>
+        `;
+    }
+    else if (state.currentView === 'classroom-sim') {
+        title.textContent = "Classroom Simulation (Dialog Interaktif)";
+        const themes = [
+            {
+                name: "1. Opening & Routine",
+                icon: "fa-sun",
+                script: [
+                    { role: "Teacher", en: "Good morning, class! How are you today?", id: "Selamat pagi, kelas! Apa kabar hari ini?" },
+                    { role: "Student", en: "Good morning, Sir! We are fine, thank you.", id: "Selamat pagi, Pak! Kami baik, terima kasih." },
+                    { role: "Teacher", en: "Let us open our lesson with a prayer.", id: "Mari kita buka pelajaran dengan doa." },
+                    { role: "Student", en: "Amen. We are ready to learn today.", id: "Amin. Kami siap belajar hari ini." },
+                    { role: "Teacher", en: "Please open your books to page ten.", id: "Silakan buka buku kalian halaman sepuluh." },
+                    { role: "Student", en: "Okay, Teacher. We have opened page ten.", id: "Baik, Pak/Bu. Kami sudah membuka halaman sepuluh." },
+                    { role: "Teacher", en: "Is everyone present today?", id: "Apakah semuanya hadir hari ini?" },
+                    { role: "Student", en: "No, Teacher. Budi is absent because he is sick.", id: "Tidak, Pak/Bu. Budi tidak hadir karena sakit." },
+                    { role: "Teacher", en: "Thank you for telling me. Let us pray for him.", id: "Terima kasih sudah memberi tahu. Mari kita doakan dia." },
+                    { role: "Teacher", en: "Please look at the whiteboard and listen carefully.", id: "Silakan lihat ke papan tulis dan dengarkan dengan saksama." },
+                    { role: "Student", en: "Excuse me, could you repeat the explanation, please?", id: "Permisi, bisakah Anda mengulangi penjelasannya?" },
+                    { role: "Teacher", en: "Of course. Let me explain it slowly.", id: "Tentu saja. Biar saya jelaskan dengan pelan." },
+                    { role: "Teacher", en: "Raise your hand if you want to answer.", id: "Angkat tangan kalian jika ingin menjawab." },
+                    { role: "Student", en: "May I answer the question in Indonesian first?", id: "Bolehkah saya menjawab pertanyaannya dalam Bahasa Indonesia dulu?" },
+                    { role: "Teacher", en: "Yes, you can. Great job for trying!", id: "Ya, boleh. Kerja bagus karena sudah mencoba!" }
+                ]
+            },
+            {
+                name: "2. Checking Homework",
+                icon: "fa-book-open-reader",
+                script: [
+                    { role: "Teacher", en: "Please put your homework on the desk.", id: "Silakan letakkan pekerjaan rumah kalian di atas meja." },
+                    { role: "Student", en: "Here is my homework, Teacher.", id: "Ini pekerjaan rumah saya, Pak/Bu." },
+                    { role: "Teacher", en: "Did you find any difficult questions?", id: "Apakah kalian menemukan soal yang sulit?" },
+                    { role: "Student", en: "Yes, number five was quite hard for me.", id: "Ya, nomor lima cukup sulit bagi saya." },
+                    { role: "Teacher", en: "Let us discuss number five together on the board.", id: "Mari kita bahas nomor lima bersama di papan tulis." }
+                ]
+            },
+            {
+                name: "3. Group Work",
+                icon: "fa-users",
+                script: [
+                    { role: "Teacher", en: "Please make groups of four students.", id: "Silakan buat kelompok yang terdiri dari empat siswa." },
+                    { role: "Student", en: "Can I work with Ani and Budi, Teacher?", id: "Bolehkah saya bekerja bersama Ani dan Budi, Pak/Bu?" },
+                    { role: "Teacher", en: "Sure, please sit together and choose a leader.", id: "Tentu, silakan duduk bersama dan pilih seorang ketua." },
+                    { role: "Teacher", en: "You have fifteen minutes to discuss this topic.", id: "Kalian punya waktu lima belas menit untuk mendiskusikan topik ini." },
+                    { role: "Student", en: "We are ready to present our group result.", id: "Kami siap mempresentasikan hasil kelompok kami." }
+                ]
+            },
+            {
+                name: "4. Giving Feedback",
+                icon: "fa-star",
+                script: [
+                    { role: "Student", en: "Is my answer correct, Teacher?", id: "Apakah jawaban saya benar, Pak/Bu?" },
+                    { role: "Teacher", en: "You are almost right. Check the last step again.", id: "Kamu hampir benar. Periksa kembali langkah terakhirnya." },
+                    { role: "Student", en: "Oh, I see my mistake now. Thank you!", id: "Oh, saya mengerti kesalahan saya sekarang. Terima kasih!" },
+                    { role: "Teacher", en: "Well done! Your improvement is really great.", id: "Bagus sekali! Peningkatanmu sangat hebat." },
+                    { role: "Teacher", en: "Keep up the good work, everyone.", id: "Pertahankan kerja bagus kalian, semuanya." }
+                ]
+            },
+            {
+                name: "5. Managing Noisy Class",
+                icon: "fa-volume-xmark",
+                script: [
+                    { role: "Teacher", en: "Attention, please! It is too noisy in here.", id: "Mohon perhatian! Di sini terlalu berisik." },
+                    { role: "Student", en: "Sorry, Teacher. We will be quiet now.", id: "Maaf, Pak/Bu. Kami akan tenang sekarang." },
+                    { role: "Teacher", en: "Please lower your voices during group work.", id: "Tolong pelankan suara kalian selama kerja kelompok." },
+                    { role: "Teacher", en: "Eyes on me and put your pens down.", id: "Fokus lihat ke saya dan letakkan pena kalian." },
+                    { role: "Student", en: "We are listening now, Teacher.", id: "Kami mendengarkan sekarang, Pak/Bu." }
+                ]
+            },
+            {
+                name: "6. Permission to Go Out",
+                icon: "fa-door-open",
+                script: [
+                    { role: "Student", en: "Excuse me, Teacher. May I go to the restroom?", id: "Permisi, Pak/Bu. Bolehkah saya ke toilet?" },
+                    { role: "Teacher", en: "Yes, you may. Please come back quickly.", id: "Ya, boleh. Tolong segera kembali ya." },
+                    { role: "Student", en: "May I also drink some water outside?", id: "Bolehkah saya juga minum air di luar?" },
+                    { role: "Teacher", en: "Okay, take two minutes and return straight to class.", id: "Baik, ambil waktu dua menit dan langsung kembali ke kelas." },
+                    { role: "Student", en: "Thank you very much, Teacher.", id: "Terima kasih banyak, Pak/Bu." }
+                ]
+            },
+            {
+                name: "7. Explaining New Topic",
+                icon: "fa-lightbulb",
+                script: [
+                    { role: "Teacher", en: "Today we are going to learn a new topic.", id: "Hari ini kita akan mempelajari topik baru." },
+                    { role: "Student", en: "What is the topic for today, Teacher?", id: "Apa topik untuk hari ini, Pak/Bu?" },
+                    { role: "Teacher", en: "We will talk about how to protect our environment.", id: "Kita akan membahas cara melindungi lingkungan kita." },
+                    { role: "Teacher", en: "First, write down these three key points.", id: "Pertama, catatlah tiga poin penting ini." },
+                    { role: "Student", en: "Everything is clear. Thank you for explaining.", id: "Semuanya jelas. Terima kasih sudah menjelaskan." }
+                ]
+            },
+            {
+                name: "8. Quiz & Test Time",
+                icon: "fa-file-pen",
+                script: [
+                    { role: "Teacher", en: "Please clear your desks. It is time for a quiz.", id: "Silakan bersihkan meja kalian. Saatnya kuis." },
+                    { role: "Student", en: "Can we use a dictionary during the test?", id: "Bolehkah kami menggunakan kamus saat ujian?" },
+                    { role: "Teacher", en: "No, please work independently without any notes.", id: "Tidak, silakan kerjakan sendiri tanpa catatan apa pun." },
+                    { role: "Teacher", en: "You have ten minutes left to finish.", id: "Kalian punya sisa waktu sepuluh menit untuk menyelesaikan." },
+                    { role: "Student", en: "Time is up! Here is my answer sheet.", id: "Waktu habis! Ini lembar jawaban saya." }
+                ]
+            },
+            {
+                name: "9. Using Technology",
+                icon: "fa-laptop",
+                script: [
+                    { role: "Teacher", en: "Please open your tablets and connect to Wi-Fi.", id: "Silakan buka tablet kalian dan hubungkan ke Wi-Fi." },
+                    { role: "Student", en: "Teacher, my screen is loading very slowly.", id: "Pak/Bu, layar saya memuat sangat lambat." },
+                    { role: "Teacher", en: "Try to refresh the page or move closer to the front.", id: "Coba muat ulang halaman atau pindah lebih dekat ke depan." },
+                    { role: "Teacher", en: "Please focus only on the learning app.", id: "Tolong fokus hanya pada aplikasi pembelajaran." },
+                    { role: "Student", en: "It works now! I can see the video clearly.", id: "Sudah bisa sekarang! Saya bisa melihat videonya dengan jelas." }
+                ]
+            },
+            {
+                name: "10. Solving Conflict",
+                icon: "fa-handshake",
+                script: [
+                    { role: "Teacher", en: "Boys, please calm down and tell me what happened.", id: "Anak-anak, tolong tenang dan ceritakan apa yang terjadi." },
+                    { role: "Student", en: "He accidentally took my notebook, Teacher.", id: "Dia tidak sengaja mengambil buku catatan saya, Pak/Bu." },
+                    { role: "Teacher", en: "Let us talk respectfully and listen to each other.", id: "Mari kita bicara dengan sopan dan saling mendengarkan." },
+                    { role: "Student", en: "I am sorry, I thought it was mine.", id: "Maafkan saya, saya kira itu buku saya." },
+                    { role: "Teacher", en: "Good! Now shake hands and forgive each other.", id: "Bagus! Sekarang berjabat tangan dan saling memaafkan." }
+                ]
+            },
+            {
+                name: "11. Closing the Lesson",
+                icon: "fa-flag-checkered",
+                script: [
+                    { role: "Teacher", en: "Let us summarize what we learned today.", id: "Mari kita rangkum apa yang telah kita pelajari hari ini." },
+                    { role: "Student", en: "Today we learned new English expressions for school.", id: "Hari ini kami belajar ungkapan Bahasa Inggris baru untuk sekolah." },
+                    { role: "Teacher", en: "Remember to practice them every day with your friends.", id: "Ingat untuk mempraktikkannya setiap hari bersama teman-teman." },
+                    { role: "Teacher", en: "Let us close our class with a short prayer.", id: "Mari kita tutup kelas kita dengan doa singkat." },
+                    { role: "Student", en: "Thank you, Teacher! See you tomorrow!", id: "Terima kasih, Pak/Bu! Sampai jumpa besok!" }
+                ]
+            }
+        ];
+        const activeTheme = themes[state.selectedSimTheme] || themes[0];
+        main.innerHTML = `
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="bg-blue-50 border border-blue-200 p-4 rounded-2xl text-xs text-blue-800">
+                    <strong>Instruksi:</strong> Pilih salah satu dari <strong>11 tema percakapan</strong> di bawah ini, lalu klik tombol play pada setiap baris untuk melatih peran sebagai <strong>Teacher</strong> atau <strong>Student</strong> secara bilingual.
+                </div>
+                <!-- Theme Selector Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    ${themes.map((t, idx) => `
+                        <button onclick="state.selectedSimTheme=${idx}; renderView();" class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${idx === state.selectedSimTheme ? 'bg-blue-600 text-white shadow' : 'bg-white border border-slate-200 text-slate-700 hover:bg-blue-50'}">
+                            <i class="fa-solid ${t.icon}"></i> ${t.name}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg">
+                        <i class="fa-solid ${activeTheme.icon}"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">${activeTheme.name}</h3>
+                        <p class="text-xs text-slate-500">${activeTheme.script.length} baris dialog interaktif Teacher & Student</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    ${activeTheme.script.map(line => `
+                        <div class="flex ${line.role === 'Teacher' ? 'justify-start' : 'justify-end'}">
+                            <div class="max-w-[85%] p-4 rounded-2xl shadow-sm border ${line.role === 'Teacher' ? 'bg-white border-blue-200' : 'bg-blue-600 text-white border-blue-600'}">
+                                <div class="text-[11px] font-bold uppercase opacity-75 mb-1">${line.role}</div>
+                                <p class="font-semibold text-sm">"${line.en}"</p>
+                                <p class="text-xs opacity-80 mt-1">${line.id}</p>
+                                <button onclick="speakText('${line.en.replace(/'/g,"\\'")}')" class="mt-2 text-xs px-3 py-1 rounded-lg ${line.role === 'Teacher' ? 'bg-blue-100 text-blue-800' : 'bg-white/20 text-white'}">
+                                    <i class="fa-solid fa-play mr-1"></i> Putar Dialog
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+    else if (state.currentView === 'teaching-sim') {
+        title.textContent = "Teaching Simulation (Simulasi Mengajar)";
+        const scenarios = [
+            { sub: "Matematika", topic: "Operasi Bilangan", prompt: "Today we will learn addition. Please show your calculation clearly step by step." },
+            { sub: "IPA", topic: "Proses Fotosintesis", prompt: "Plants use sunlight, water, and carbon dioxide to produce food through photosynthesis." },
+            { sub: "IPS", topic: "Kegiatan Ekonomi", prompt: "We will study the local economy, including production, distribution, and consumption." },
+            { sub: "Bahasa Indonesia", topic: "Struktur Teks", prompt: "Please identify the main idea and supporting details in this paragraph." },
+            { sub: "PJOK", topic: "Instruksi Pemanasan", prompt: "You must warm up before exercising. Stretch your arms and legs slowly." },
+            { sub: "Informatika", topic: "Menyimpan Dokumen", prompt: "Before shutting down, you should save your file using the shortcut Ctrl plus S." }
+        ];
+        main.innerHTML = `
+            <div class="max-w-5xl mx-auto grid sm:grid-cols-2 gap-4">
+                ${scenarios.map(s => `
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full">${s.sub}</span>
+                            <span class="text-xs text-slate-500">${s.topic}</span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-800">"${s.prompt}"</p>
+                        <div class="flex gap-2">
+                            <button onclick="speakText('${s.prompt.replace(/'/g,"\\'")}')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl">
+                                <i class="fa-solid fa-play mr-1"></i> Dengar Contoh
+                            </button>
+                            <button onclick="showToast('Bagus! Terus latih kalimat ini dengan suara lantang.', 'success')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold px-4 py-2 rounded-xl">
+                                <i class="fa-solid fa-check mr-1"></i> Selesai Praktik
+                            </button>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+    else if (state.currentView === 'progress') {
+        title.textContent = "My Learning Progress";
+        main.innerHTML = `
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+                        <div class="text-3xl font-extrabold text-blue-700">${state.learned.length} / 475</div>
+                        <div class="text-xs text-slate-500 mt-1">Ungkapan Dikuasai (${pct}%)</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+                        <div class="text-3xl font-extrabold text-emerald-600">${state.quizScore}</div>
+                        <div class="text-xs text-slate-500 mt-1">Total Skor Latihan</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+                        <div class="text-3xl font-extrabold text-amber-500">${state.quizCount}</div>
+                        <div class="text-xs text-slate-500 mt-1">Latihan Diselesaikan</div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-800 text-sm mb-3"><i class="fa-solid fa-medal text-amber-500 mr-1.5"></i> Lencana Pencapaian</h3>
+                    <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                        <span class="px-3.5 py-2 rounded-xl ${state.learned.length >= 1 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-400'}"><i class="fa-solid fa-seedling mr-1"></i> Pemula Hebat</span>
+                        <span class="px-3.5 py-2 rounded-xl ${state.learned.length >= 10 ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-400'}"><i class="fa-solid fa-comments mr-1"></i> Pembicara Aktif</span>
+                        <span class="px-3.5 py-2 rounded-xl ${state.quizScore >= 30 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}"><i class="fa-solid fa-trophy mr-1"></i> Juara Kuis</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-800 text-sm mb-3"><i class="fa-solid fa-clock-rotate-left text-blue-600 mr-1.5"></i> Riwayat Belajar Terbaru</h3>
+                    ${state.history.length ? `<ul class="space-y-2 text-xs text-slate-600">${state.history.slice().reverse().map(h => `<li class="border-b border-slate-100 pb-1.5">${h}</li>`).join('')}</ul>` : `<p class="text-xs text-slate-400">Belum ada aktivitas tercatat.</p>`}
+                </div>
+            </div>
+        `;
+    }
+}
+
+// =========================================================================
+// 7. INTERACTIVE HANDLERS (Quiz & Speech Recognition)
+// =========================================================================
+function checkQuizAnswer(selected, correct) {
+    const fb = document.getElementById('quiz-feedback');
+    state.quizCount++;
+    fb.classList.remove('hidden');
+    if (selected === correct) {
+        state.quizScore += 10;
+        addHistory('Menjawab kuis dengan benar (+10 poin)');
+        fb.className = "p-4 rounded-xl text-sm font-medium bg-emerald-100 text-emerald-800 border border-emerald-200";
+        fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> <strong>Benar! (+10 Poin)</strong> Pengucapan: "${correct}" <button onclick="renderView()" class="ml-3 underline font-bold">Soal Berikutnya →</button>`;
+    } else {
+        fb.className = "p-4 rounded-xl text-sm font-medium bg-red-100 text-red-800 border border-red-200";
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i> Belum tepat. Jawaban yang benar: <strong>"${correct}"</strong> <button onclick="renderView()" class="ml-3 underline font-bold">Coba Lagi →</button>`;
+    }
+    saveState();
+}
+
+function startSpeechCheck() {
+    const fb = document.getElementById('lr-feedback');
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+        fb.classList.remove('hidden');
+        fb.textContent = "Browser Anda belum mendukung fitur pengenalan suara otomatis. Silakan dengarkan dan ulangi secara mandiri.";
+        return;
+    }
+    const rec = new SR();
+    rec.lang = 'en-US';
+    fb.classList.remove('hidden');
+    fb.textContent = "Mendengarkan... silakan ucapkan kalimat di atas sekarang.";
+    rec.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        fb.innerHTML = `Anda mengucapkan: <strong>"${transcript}"</strong>. Hebat, terus berlatih agar semakin lancar!`;
+        addHistory(`Latihan bicara: "${transcript}"`);
+        saveState();
+    };
+    rec.onerror = () => {
+        fb.textContent = "Tidak ada suara terdeteksi. Pastikan mikrofon diizinkan lalu coba lagi.";
+    };
+    rec.start();
+}
+
+// =========================================================================
+// 8. INITIALIZATION
+// =========================================================================
+// 8. RESET SITE & INITIALIZATION
+// =========================================================================
+function openResetModal() {
+    const modal = document.getElementById('reset-modal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeResetModal() {
+    const modal = document.getElementById('reset-modal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function confirmResetSite() {
+    stopAudio();
+    localStorage.removeItem('bs_learned');
+    localStorage.removeItem('bs_quiz_score');
+    localStorage.removeItem('bs_quiz_count');
+    localStorage.removeItem('bs_history');
+    state.learned = [];
+    state.quizScore = 0;
+    state.quizCount = 0;
+    state.history = [];
+    state.selectedSimTheme = 0;
+    state.selectedSubject = 'matematika';
+    state.selectedStaff = 'security';
+    state.voiceGender = 'female';
+    state.speechRate = 1.00;
+    const slider = document.getElementById('speed-slider');
+    if (slider) slider.value = '1.00';
+    const label = document.getElementById('speed-label');
+    if (label) label.textContent = '1.00x';
+    setVoiceGender('female');
+    saveState();
+    closeResetModal();
+    navigate('home');
+    showToast('Situs berhasil direset ke kondisi awal.', 'info');
+}
+
+window.onload = function() {
+    saveState();
+    navigate('home');
+};
+</script>
+</body>
+</html>
